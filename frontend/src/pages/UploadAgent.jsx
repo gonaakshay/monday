@@ -110,7 +110,21 @@ const UploadAgent = () => {
                 
                 <div className="bg-gray-50 rounded-lg p-6">
                   <pre className="whitespace-pre-wrap text-sm text-gray-800 overflow-x-auto">
-                    {testCases}
+                    {(() => {
+                      try {
+                        const parsedTestCases = JSON.parse(testCases);
+                        return parsedTestCases.map((testCase, index) => (
+                          <div key={index}>
+                            <span className="font-bold">Test Case #{index + 1} for Endpoint: {testCase.endpoint}</span>
+                            <br />
+                            {JSON.stringify(testCase, null, 2)}
+                          </div>
+                        ));
+                      } catch (e) {
+                        console.error("Error parsing test cases for display:", e);
+                        return testCases; // Fallback to raw string if parsing fails
+                      }
+                    })()}
                   </pre>
                 </div>
               </div>

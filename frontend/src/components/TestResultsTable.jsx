@@ -33,7 +33,7 @@ const TestResultsTable = ({ results }) => {
           {results.map((res, idx) => (
             <tr key={idx} className={`hover:bg-gray-50 transition-colors ${getResultRowClass(res.result)}`}>
               {keys.map(key => (
-                <td key={key} className="px-6 py-4 font-mono text-sm text-gray-900 whitespace-pre-wrap">
+                <td key={key} className="px-6 py-4 font-mono text-sm text-gray-900 break-all">
                   {typeof res[key] === 'object' ? JSON.stringify(res[key], null, 2) : String(res[key])}
                 </td>
               ))}
